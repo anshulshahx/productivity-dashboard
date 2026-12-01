@@ -2,10 +2,28 @@ const cardButtons = document.querySelectorAll("[data-feature]");
 const featureViews = document.querySelectorAll(".feature-view");
 const dashboardHome = document.querySelector("#dashboard-home");
 const backButtons = document.querySelectorAll(".back-button");
+const todoInput = document.querySelector("#todo-input");
+const todoList = document.querySelector("#todo-list");
+const addTaskBtn = document.querySelector("#add-task-btn");
+const todoMessage = document.querySelector("#todo-message");
+
+const tasks = [];
 
 const hideAllFeatureViews = () => {
   featureViews.forEach((elem) => {
     elem.hidden = true;
+  });
+};
+
+const renderTasks = () => {
+  todoList.textContent = "";
+  console.log("Tasks array:", tasks);
+  console.log("Number of tasks:", tasks.length);
+  tasks.forEach((task) => {
+    const li = document.createElement("li");
+    console.log("li is ",li);
+    li.textContent = task.text;
+    todoList.appendChild(li);
   });
 };
 
@@ -30,4 +48,28 @@ backButtons.forEach((back) => {
 
     dashboardHome.hidden = false;
   });
+});
+
+addTaskBtn.addEventListener("click", () => {
+  console.log("Task : ", todoInput.value);
+  const trimmedValue = todoInput.value.trim();
+
+  if (trimmedValue === "") {
+    console.warn("enter the task");
+    todoMessage.textContent = "Please enter the Task";
+  } else {
+    todoMessage.textContent = "";
+
+    const task = {
+      text: trimmedValue,
+      done: false,
+      important: false,
+    };
+    console.log("Task is : ", task);
+    tasks.push(task);
+    console.log("Tasks is : ", tasks);
+    todoInput.value = "";
+    renderTasks();
+  }
+  console.log(tasks);
 });
