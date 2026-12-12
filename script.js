@@ -17,26 +17,25 @@ const hideAllFeatureViews = () => {
 
 const renderTasks = () => {
   todoList.textContent = "";
-  console.log("Tasks array:", tasks);
-  console.log("Number of tasks:", tasks.length);
+
   tasks.forEach((task, index) => {
     const li = document.createElement("li");
-    // console.log("li is ", li);
+
     li.textContent = task.text;
+    li.classList.toggle("completed", task.done);
 
     const deleteBtn = document.createElement("button");
     const completeBtn = document.createElement("button");
     deleteBtn.textContent = "Delete";
-    completeBtn.textContent = "Completed";
+    completeBtn.textContent = "Complete";
     deleteBtn.dataset.index = index;
     completeBtn.dataset.index = index;
 
     deleteBtn.dataset.action = "delete";
-    completeBtn.dataset.action = "completed";
+    completeBtn.dataset.action = "complete";
 
     li.appendChild(deleteBtn);
     li.appendChild(completeBtn);
-    // console.log(deleteBtn)
 
     todoList.appendChild(li);
   });
@@ -92,15 +91,19 @@ addTaskBtn.addEventListener("click", () => {
 
 //deleting a task
 todoList.addEventListener("click", (event) => {
-  // console.log(event);
   const action = event.target.dataset.action;
+  console.log(action);
   if (action === "delete") {
     console.log("The delete button is clicked");
     const index = Number(event.target.dataset.index);
-    // console.log(typeof index);
     tasks.splice(index, 1);
     renderTasks();
-  } else if (action === "completed") {
+  } else if (action === "complete") {
     console.log("completed clicked");
+    const index = Number(event.target.dataset.index);
+    const task = tasks[index];
+    task.done = !task.done;
+    renderTasks();
+    console.log(tasks);
   }
 });
