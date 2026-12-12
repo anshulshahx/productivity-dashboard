@@ -25,14 +25,14 @@ const renderTasks = () => {
     li.textContent = task.text;
 
     const deleteBtn = document.createElement("button");
-    const completeBtn= document.createElement("button")
+    const completeBtn = document.createElement("button");
     deleteBtn.textContent = "Delete";
-    completeBtn.textContent = "complete";
+    completeBtn.textContent = "Completed";
     deleteBtn.dataset.index = index;
     completeBtn.dataset.index = index;
-    
+
     deleteBtn.dataset.action = "delete";
-    completeBtn.dataset.action = "complete"
+    completeBtn.dataset.action = "completed";
 
     li.appendChild(deleteBtn);
     li.appendChild(completeBtn);
@@ -93,15 +93,14 @@ addTaskBtn.addEventListener("click", () => {
 //deleting a task
 todoList.addEventListener("click", (event) => {
   // console.log(event);
-  if (event.target.tagName === "BUTTON") {
+  const action = event.target.dataset.action;
+  if (action === "delete") {
     console.log("The delete button is clicked");
-    console.log("its index is", event.target.dataset.index);
-    console.log("its index is", event.target.dataset.action);
     const index = Number(event.target.dataset.index);
     // console.log(typeof index);
     tasks.splice(index, 1);
     renderTasks();
-  } else {
-    console.log("Not clicked");
+  } else if (action === "completed") {
+    console.log("completed clicked");
   }
 });
