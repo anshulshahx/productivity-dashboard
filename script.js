@@ -95,10 +95,14 @@ addTaskBtn.addEventListener("click", () => {
   console.log(tasks);
 });
 
-//deleting a task
+//functioning and selection inside the todo list (event delegation)
 todoList.addEventListener("click", (event) => {
   const action = event.target.dataset.action;
+  if (action !== "delete" && action !== "complete" && action !== "important") {
+    return;
+  }
   console.log(action);
+
   if (action === "delete") {
     console.log("The delete button is clicked");
     const index = Number(event.target.dataset.index);
@@ -108,7 +112,6 @@ todoList.addEventListener("click", (event) => {
     const index = Number(event.target.dataset.index);
     const task = tasks[index];
     task.done = !task.done;
-
     console.log(tasks);
   } else if (action === "important") {
     console.log("important clicked");
