@@ -47,6 +47,12 @@ const renderTasks = () => {
   });
 };
 
+//save
+const saveTasks = () => {
+  const tasksText = JSON.stringify(tasks);
+  localStorage.setItem("tasks", tasksText);
+};
+
 cardButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const sectionId = button.dataset.feature + "-section";
@@ -90,9 +96,10 @@ addTaskBtn.addEventListener("click", () => {
     tasks.push(task);
     console.log("Tasks is : ", tasks);
     todoInput.value = "";
+
+    saveTasks();
     renderTasks();
   }
-  console.log(tasks);
 });
 
 //functioning and selection inside the todo list (event delegation)
@@ -101,23 +108,24 @@ todoList.addEventListener("click", (event) => {
   if (action !== "delete" && action !== "complete" && action !== "important") {
     return;
   }
-  console.log(action);
+
+  // console.log(action);
+  const index = Number(event.target.dataset.index);
 
   if (action === "delete") {
     console.log("The delete button is clicked");
-    const index = Number(event.target.dataset.index);
     tasks.splice(index, 1);
   } else if (action === "complete") {
     console.log("completed clicked");
-    const index = Number(event.target.dataset.index);
     const task = tasks[index];
     task.done = !task.done;
+
     console.log(tasks);
   } else if (action === "important") {
     console.log("important clicked");
-    const index = Number(event.target.dataset.index);
     const task = tasks[index];
     task.important = !task.important;
   }
+  saveTasks();
   renderTasks();
 });
