@@ -56,12 +56,19 @@ const saveTasks = () => {
 const storedTasks = localStorage.getItem("tasks");
 
 if (storedTasks !== null) {
-  const parsedTasks = JSON.parse(storedTasks);
+  try {
+    const parsedTasks = JSON.parse(storedTasks);
 
-  parsedTasks.forEach((task) => {
-    tasks.push(task);
-  });
+    parsedTasks.forEach((task) => {
+      tasks.push(task);
+    });
+
+  } catch (error) {
+    console.warn("Could not load saved tasks:", error);
+  }
 }
+
+renderTasks();
 
 // Show loaded tasks on screen
 renderTasks();
