@@ -15,6 +15,31 @@ const hideAllFeatureViews = () => {
   });
 };
 
+const addTask = () => {
+  console.log("Task : ", todoInput.value);
+  const trimmedValue = todoInput.value.trim();
+
+  if (trimmedValue === "") {
+    console.warn("enter the task");
+    todoMessage.textContent = "Please enter the Task";
+  } else {
+    todoMessage.textContent = "";
+
+    const task = {
+      text: trimmedValue,
+      done: false,
+      important: false,
+    };
+    console.log("Task is : ", task);
+    tasks.push(task);
+    console.log("Tasks is : ", tasks);
+    todoInput.value = "";
+
+    saveTasks();
+    renderTasks();
+  }
+};
+
 const renderTasks = () => {
   todoList.textContent = "";
 
@@ -62,15 +87,11 @@ if (storedTasks !== null) {
     parsedTasks.forEach((task) => {
       tasks.push(task);
     });
-
   } catch (error) {
     console.warn("Could not load saved tasks:", error);
   }
 }
 
-renderTasks();
-
-// Show loaded tasks on screen
 renderTasks();
 
 cardButtons.forEach((button) => {
@@ -97,28 +118,12 @@ backButtons.forEach((back) => {
 });
 
 //add a task
-addTaskBtn.addEventListener("click", () => {
-  console.log("Task : ", todoInput.value);
-  const trimmedValue = todoInput.value.trim();
 
-  if (trimmedValue === "") {
-    console.warn("enter the task");
-    todoMessage.textContent = "Please enter the Task";
-  } else {
-    todoMessage.textContent = "";
+addTaskBtn.addEventListener("click", addTask);
 
-    const task = {
-      text: trimmedValue,
-      done: false,
-      important: false,
-    };
-    console.log("Task is : ", task);
-    tasks.push(task);
-    console.log("Tasks is : ", tasks);
-    todoInput.value = "";
-
-    saveTasks();
-    renderTasks();
+todoInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    addTask();
   }
 });
 
@@ -149,4 +154,3 @@ todoList.addEventListener("click", (event) => {
   saveTasks();
   renderTasks();
 });
-
