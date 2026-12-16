@@ -1,3 +1,8 @@
+// ====================
+// SELECTORS
+// ====================
+
+// DOM selectors
 const cardButtons = document.querySelectorAll("[data-feature]");
 const featureViews = document.querySelectorAll(".feature-view");
 const dashboardHome = document.querySelector("#dashboard-home");
@@ -7,16 +12,26 @@ const todoList = document.querySelector("#todo-list");
 const addTaskBtn = document.querySelector("#add-task-btn");
 const todoMessage = document.querySelector("#todo-message");
 
+// ====================
+// STATE
+// ====================
+
+// tasks array
 const tasks = [];
 
+// ====================
+// HELPERS
+// ====================
+
+// hideAllFeatureViews()
 const hideAllFeatureViews = () => {
   featureViews.forEach((elem) => {
     elem.hidden = true;
   });
 };
 
+// addTask()
 const addTask = () => {
-  console.log("Task : ", todoInput.value);
   const trimmedValue = todoInput.value.trim();
 
   if (trimmedValue === "") {
@@ -30,9 +45,9 @@ const addTask = () => {
       done: false,
       important: false,
     };
-    console.log("Task is : ", task);
+
     tasks.push(task);
-    console.log("Tasks is : ", tasks);
+
     todoInput.value = "";
 
     saveTasks();
@@ -40,6 +55,18 @@ const addTask = () => {
   }
 };
 
+// createTaskButton()
+const createTaskButton = (label, action, index) => {
+  const button = document.createElement("button");
+
+  button.textContent = label;
+  button.dataset.action = action;
+  button.dataset.index = index;
+
+  return button;
+};
+
+// renderTasks()
 const renderTasks = () => {
   todoList.textContent = "";
 
@@ -50,19 +77,9 @@ const renderTasks = () => {
     li.classList.toggle("completed", task.done);
     li.classList.toggle("important", task.important);
 
-    const deleteBtn = document.createElement("button");
-    const completeBtn = document.createElement("button");
-    const importantBtn = document.createElement("button");
-    deleteBtn.textContent = "Delete";
-    completeBtn.textContent = "Complete";
-    importantBtn.textContent = "Important";
-    deleteBtn.dataset.index = index;
-    completeBtn.dataset.index = index;
-    importantBtn.dataset.index = index;
-
-    deleteBtn.dataset.action = "delete";
-    completeBtn.dataset.action = "complete";
-    importantBtn.dataset.action = "important";
+    const deleteBtn = createTaskButton("Delete", "delete", index);
+    const completeBtn = createTaskButton("Complete", "complete", index);
+    const importantBtn = createTaskButton("Important", "important", index);
 
     li.appendChild(deleteBtn);
     li.appendChild(completeBtn);
@@ -72,11 +89,16 @@ const renderTasks = () => {
   });
 };
 
-//save
+// saveTasks()
 const saveTasks = () => {
   const tasksText = JSON.stringify(tasks);
   localStorage.setItem("tasks", tasksText);
 };
+
+// ====================
+// STARTUP
+// ====================
+
 // Load saved tasks
 const storedTasks = localStorage.getItem("tasks");
 
@@ -91,9 +113,14 @@ if (storedTasks !== null) {
     console.warn("Could not load saved tasks:", error);
   }
 }
-
+// Initial render
 renderTasks();
 
+// ====================
+// LISTENERS
+// ====================
+
+// Navigation listeners
 cardButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const sectionId = button.dataset.feature + "-section";
@@ -112,29 +139,26 @@ cardButtons.forEach((button) => {
 backButtons.forEach((back) => {
   back.addEventListener("click", () => {
     hideAllFeatureViews();
-
     dashboardHome.hidden = false;
   });
 });
 
-//add a task
-
+// Add task button listener
 addTaskBtn.addEventListener("click", addTask);
-
+// Enter key listener
 todoInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
     addTask();
   }
 });
 
-//functioning and selection inside the todo list (event delegation)
+// Todo list delegated listener
 todoList.addEventListener("click", (event) => {
   const action = event.target.dataset.action;
   if (action !== "delete" && action !== "complete" && action !== "important") {
     return;
   }
 
-  // console.log(action);
   const index = Number(event.target.dataset.index);
 
   if (action === "delete") {
@@ -144,7 +168,6 @@ todoList.addEventListener("click", (event) => {
     console.log("completed clicked");
     const task = tasks[index];
     task.done = !task.done;
-
     console.log(tasks);
   } else if (action === "important") {
     console.log("important clicked");
