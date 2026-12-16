@@ -52,6 +52,19 @@ const saveTasks = () => {
   const tasksText = JSON.stringify(tasks);
   localStorage.setItem("tasks", tasksText);
 };
+// Load saved tasks
+const storedTasks = localStorage.getItem("tasks");
+
+if (storedTasks !== null) {
+  const parsedTasks = JSON.parse(storedTasks);
+
+  parsedTasks.forEach((task) => {
+    tasks.push(task);
+  });
+}
+
+// Show loaded tasks on screen
+renderTasks();
 
 cardButtons.forEach((button) => {
   button.addEventListener("click", () => {
@@ -129,3 +142,4 @@ todoList.addEventListener("click", (event) => {
   saveTasks();
   renderTasks();
 });
+
